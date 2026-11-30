@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sauce Studio | Websites &amp; Apps · Toronto</title>
 <meta name="description" content="Sauce Studio builds websites for businesses and independent web apps in Toronto.">
+<link rel="canonical" href="https://loganxaaryan-a11y.github.io/sauce-studio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%238b9dff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sauce Studio | Websites &amp; Apps · Toronto">
@@ -17,6 +18,14 @@
 <meta name="twitter:title" content="Sauce Studio | Websites &amp; Apps · Toronto">
 <meta name="twitter:description" content="Sauce Studio builds websites for businesses and independent web apps in Toronto.">
 <meta name="twitter:image" content="https://loganxaaryan-a11y.github.io/sauce-studio/og-image.jpg">
+<script>
+try {
+  var savedTheme = localStorage.getItem('logan-theme-v2') || localStorage.getItem('theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+} catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -239,47 +248,6 @@ header nav a:hover::after { transform: scaleX(1); }
 }
 .hero a, .hero button { pointer-events: auto; }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin-bottom: 26px;
-  opacity: 0;
-  animation: fade .85s .1s ease forwards;
-}
-.status-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, .22);
-  animation: pulse 2.6s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, .22); }
-  50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, .05); }
-}
-.status-time {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--mute);
-  padding-left: 9px;
-  border-left: 1px solid var(--line);
-}
-.hero-hint {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--mute);
-  margin-left: 12px;
-  opacity: .75;
-}
-
 h1 {
   font: 300 clamp(44px, 7.1vw, 96px)/1.01 var(--serif);
   letter-spacing: -.025em;
@@ -292,35 +260,6 @@ h1 em {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-h1 .l {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .09em;
-}
-h1 .l span {
-  display: block;
-  transform: translateY(110%);
-  animation: up 1.1s var(--ease) forwards;
-}
-h1 .l:nth-child(2) span { animation-delay: .12s; }
-h1 .l:nth-child(3) span { animation-delay: .24s; }
-@keyframes up { to { transform: none; } }
-@keyframes fade { to { opacity: 1; } }
-
-.hero-foot {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 28px;
-  align-items: end;
-  opacity: 0;
-  animation: fade .9s .46s ease forwards;
-}
-.sub {
-  color: var(--mute);
-  font-size: 17.5px;
-  max-width: 34em;
-  margin: 0;
 }
 .hero-actions {
   display: flex;
@@ -357,40 +296,15 @@ h1 .l:nth-child(3) span { animation-delay: .24s; }
   box-shadow: 0 12px 32px var(--glow);
 }
 
-/* Proof strip */
-.proof-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 46px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  opacity: 0;
-  animation: fade .9s .62s ease forwards;
-}
-.proof-item strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 27px;
-  font-weight: 400;
-  line-height: 1.15;
-}
-.proof-item span {
-  font-size: 13.5px;
-  color: var(--mute);
-}
-
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  filter: blur(4px);
-  transition: opacity .85s var(--ease), transform .85s var(--ease), filter .85s var(--ease);
+  transform: translateY(14px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
 }
 .reveal.in-view {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* Sections */
@@ -763,6 +677,9 @@ h2 {
   transition: transform .45s var(--ease);
   pointer-events: none;
 }
+@media (min-width: 681px) {
+  .plate.has-phone .plate-main { padding-right: 112px; }
+}
 .plate:hover .plate-phone { transform: translateZ(34px) translateY(-4px); }
 .plate-phone-notch {
   width: 24px;
@@ -796,18 +713,6 @@ h2 {
   background: rgba(139, 157, 255, .22);
   border: 1px solid rgba(139, 157, 255, .45);
   color: #e2e8ff;
-}
-.plate-live-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, .28);
-  color: inherit;
-  border: 1px solid rgba(127, 127, 127, .3);
 }
 .plate-live-dot {
   width: 6px; height: 6px;
@@ -881,10 +786,29 @@ h2 {
 }
 .modal-title-group {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   min-width: 0;
 }
+.modal-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.modal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color .18s, color .18s, background .18s;
+}
+.modal-nav-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-strong); }
 .modal-title {
   font: 400 20px/1.1 var(--serif);
   margin: 0;
@@ -897,7 +821,7 @@ h2 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 280px;
+  max-width: 240px;
 }
 .modal-controls {
   display: flex;
@@ -968,15 +892,30 @@ h2 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
   background: var(--bg-elev);
   color: var(--mute);
   font-family: var(--mono);
   font-size: 12px;
   transition: opacity .3s;
-  pointer-events: none;
 }
-.modal-loading.hidden { opacity: 0; }
+.modal-loading.hidden { opacity: 0; pointer-events: none; }
+.modal-fallback {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.modal-loading.slow .modal-fallback { display: inline-flex; }
+.modal-fallback:hover { border-color: var(--acc); color: var(--acc); }
 @media (max-width: 680px) {
   .plate-phone { display: none; }
   .modal-url { display: none; }
@@ -1231,25 +1170,35 @@ footer {
   color: var(--mute);
 }
 
+.mobile-nav { display: none; }
 @media (max-width: 900px) {
-  .hero-foot, .body, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .body, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .hero-actions { justify-content: flex-start; }
   .body { padding-left: 0; }
   .apps-grid { grid-template-columns: 1fr; }
   .app-card, .app-card.featured { grid-column: span 1; }
-  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process-strip { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   header nav { display: none; }
-  .brand-tag, .hero-hint { display: none; }
+  .mobile-nav {
+    display: flex;
+    gap: 18px;
+    padding: 0 clamp(20px, 5vw, 48px) 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    font-size: 13.5px;
+    color: var(--mute);
+  }
+  .mobile-nav a { transition: color .2s; }
+  .mobile-nav a:hover { color: var(--ink); }
+  .brand-tag { display: none; }
   .row > button.row-trigger { grid-template-columns: 34px 1fr 30px; }
   .row .k { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  h1 .l span { transform: none; }
-  .status-pill, .hero-foot, .proof-strip, .reveal { opacity: 1; transform: none; filter: none; }
+  .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
 /* The studio signature sits over the existing interactive particle field. */
@@ -1265,7 +1214,7 @@ footer {
 .studio-enquire{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:5px}
 #dots{opacity:.67;mask-image:linear-gradient(95deg,transparent,#000 78%)}
 #work{padding-top:clamp(38px,5.5vw,76px)}
-@media(max-width:680px){.studio-baseline{align-items:flex-start;flex-direction:column;gap:14px}.studio-loc{font-size:11px}.header-tools{gap:4px}.hero{padding-top:100px}.studio-intro h1{font-size:clamp(60px,16vw,105px)}}
+@media(max-width:680px){.studio-baseline{align-items:flex-start;flex-direction:column;gap:14px}.studio-loc{font-size:11px}.header-tools{gap:4px}.hero{padding-top:126px}.studio-intro h1{font-size:clamp(60px,16vw,105px)}}
 </style>
 </head>
 <body>
@@ -1289,13 +1238,19 @@ footer {
         <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false" title="Pause or resume hero particle wave">
           <span id="motion-label">Pause motion</span>
         </button>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <span id="theme-label">Light</span>
         </button>
       </div>
     </div>
   </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#work">Work</a>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -1314,7 +1269,7 @@ footer {
     </div>
   </div>
 
-  <section id="work" class="reveal">
+  <section id="work" class="reveal in-view">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -1323,10 +1278,10 @@ footer {
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by industry">
-        <button type="button" class="filter-pill active" data-filter="all">All <span class="cnt">10</span></button>
-        <button type="button" class="filter-pill" data-filter="food-retail">Food &amp; Retail <span class="cnt">4</span></button>
-        <button type="button" class="filter-pill" data-filter="wellness-care">Wellness &amp; Care <span class="cnt">2</span></button>
-        <button type="button" class="filter-pill" data-filter="services-booking">Local Services &amp; Booking <span class="cnt">4</span></button>
+        <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All <span class="cnt">10</span></button>
+        <button type="button" class="filter-pill" data-filter="food-retail" aria-pressed="false">Food &amp; Retail <span class="cnt">4</span></button>
+        <button type="button" class="filter-pill" data-filter="wellness-care" aria-pressed="false">Wellness &amp; Care <span class="cnt">2</span></button>
+        <button type="button" class="filter-pill" data-filter="services-booking" aria-pressed="false">Local Services &amp; Booking <span class="cnt">4</span></button>
       </div>
 
       <div class="rows" id="work-rows">
@@ -1339,7 +1294,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-hari tilt-plate" role="button" tabindex="0" data-preview-title="Hari Handloom House" data-preview-url="https://harihandloomhouse.in" data-preview-type="a storefront or product catalogue" aria-label="Hari Handloom House visual preview">
+            <div class="plate p-hari tilt-plate has-phone" role="button" tabindex="0" data-preview-title="Hari Handloom House" data-preview-url="https://harihandloomhouse.in" data-preview-type="a storefront or product catalogue" aria-label="Hari Handloom House visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>harihandloomhouse.in</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Khadia, Ahmedabad · B2B Wholesale</div>
@@ -1378,7 +1333,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-badster tilt-plate" role="button" tabindex="0" data-preview-title="Badster Burgers" data-preview-url="https://badsterburgers.in" data-preview-type="a storefront or product catalogue" aria-label="Badster Burgers visual preview">
+            <div class="plate p-badster tilt-plate has-phone" role="button" tabindex="0" data-preview-title="Badster Burgers" data-preview-url="https://badsterburgers.in" data-preview-type="a storefront or product catalogue" aria-label="Badster Burgers visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>badsterburgers.in</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Maninagar · Tue–Sun 6:45 PM–2:45 AM</div>
@@ -1416,18 +1371,27 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel" id="cookbook-panel"><div><div class="body">
-            <a class="plate p-cookbook tilt-plate" href="https://littlecookbook.food/" target="_blank" rel="noopener noreferrer" aria-label="Visit Little Cook Book">
+            <a class="plate p-cookbook tilt-plate has-phone" href="https://littlecookbook.food/" target="_blank" rel="noopener noreferrer" aria-label="Open Little Cook Book in a new tab">
               <div class="plate-bar"><span class="plate-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>littlecookbook.food</span></div>
               <div class="plate-main">
-                <div class="plate-eyebrow">Street food · About 35 min</div>
-                <p class="plate-title">Kutchi <em>dabeli.</em></p>
-                <div class="plate-chips"><span class="plate-chip">Potato masala</span><span class="plate-chip">Spiced peanuts</span><span class="plate-chip">Chutneys</span></div>
+                <div class="plate-eyebrow">Recipe Shelf &amp; Meal Planner</div>
+                <p class="plate-title">What’s for <em>dinner?</em></p>
+                <div class="plate-chips"><span class="plate-chip">Pantry match</span><span class="plate-chip">Serving scaler</span><span class="plate-chip">Shopping list</span></div>
               </div>
-              <div class="plate-foot"><span>Little Cook Book</span><span>Visit site &#8599;</span></div>
+              <div class="plate-foot"><span>Step-by-step cook mode</span><span>Open live site &#8599;</span></div>
+              <div class="plate-phone" aria-hidden="true"><div class="plate-phone-notch"></div><div class="plate-phone-k">Kitchen</div><div class="plate-phone-v">Weekly Shop List</div><span class="plate-phone-cta">Cook Mode ↗</span></div>
             </a>
             <div class="txt">
-              <p>Cook Kutchi dabeli step by step, save the recipe, and build a shopping list for the week.</p>
-              <a class="visit" href="https://littlecookbook.food/" target="_blank" rel="noopener noreferrer">Open the cookbook &#8599;</a>
+              <p>A vegetarian cookbook built around real weeknights. Pick dinner, plan the week, take the shopping list to the store and cook one step at a time.</p>
+              <ul>
+                <li>Match recipes against ingredients already in your kitchen</li>
+                <li>Scale ingredient amounts by serving count and tick off steps as you cook</li>
+                <li>Follow a reel straight to its written recipe, or let Pip pick dinner</li>
+              </ul>
+              <div class="visit-row">
+                <a class="visit" href="https://littlecookbook.food/" target="_blank" rel="noopener noreferrer">Open littlecookbook.food &#8599;</a>
+                <span class="meta-badge">Live Site · Food</span>
+              </div>
             </div>
           </div></div></div>
         </div>
@@ -1440,7 +1404,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-yoga tilt-plate" role="button" tabindex="0" data-preview-title="Shraddha Yoga Space" data-preview-url="https://shraddhayoga.space" data-preview-type="a booking or service platform" aria-label="Shraddha Yoga Space visual preview">
+            <div class="plate p-yoga tilt-plate has-phone" role="button" tabindex="0" data-preview-title="Shraddha Yoga Space" data-preview-url="https://shraddhayoga.space" data-preview-type="a booking or service platform" aria-label="Shraddha Yoga Space visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>shraddhayoga.space</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Isanpur, Ahmedabad · 11+ Years</div>
@@ -1478,7 +1442,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-denyse tilt-plate" role="button" tabindex="0" data-preview-title="Denyse Clara Cares" data-preview-url="https://denyseclaracares.ca" data-preview-type="a business website" aria-label="Denyse Clara Cares visual preview">
+            <div class="plate p-denyse tilt-plate has-phone" role="button" tabindex="0" data-preview-title="Denyse Clara Cares" data-preview-url="https://denyseclaracares.ca" data-preview-type="a business website" aria-label="Denyse Clara Cares visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>denyseclaracares.ca</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Toronto, Ontario · Social Services &amp; Advocacy</div>
@@ -1515,7 +1479,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-tech tilt-plate" role="button" tabindex="0" data-preview-title="The Tech Source Hub" data-preview-url="https://tech-source-hub-reference.vercel.app/#phones" data-preview-type="a storefront or product catalogue" aria-label="The Tech Source Hub visual preview">
+            <div class="plate p-tech tilt-plate has-phone" role="button" tabindex="0" data-preview-title="The Tech Source Hub" data-preview-url="https://tech-source-hub-reference.vercel.app/#phones" data-preview-type="a storefront or product catalogue" aria-label="The Tech Source Hub visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>tech-source-hub-reference.vercel.app</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">121 Danforth Ave · Toronto</div>
@@ -1553,7 +1517,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-unique tilt-plate" role="button" tabindex="0" data-preview-title="Unique Ideas" data-preview-url="https://loganxaaryan-a11y.github.io/unique-ideas/" data-preview-type="a storefront or product catalogue" aria-label="Unique Ideas visual preview">
+            <div class="plate p-unique tilt-plate has-phone" role="button" tabindex="0" data-preview-title="Unique Ideas" data-preview-url="https://loganxaaryan-a11y.github.io/unique-ideas/" data-preview-type="a storefront or product catalogue" aria-label="Unique Ideas visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>unique-ideas · maker catalogue</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Handcrafted Resin &amp; Personalised Gifts</div>
@@ -1591,7 +1555,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-vantage tilt-plate" role="button" tabindex="0" data-preview-title="Vantage" data-preview-url="https://loganxaaryan-a11y.github.io/vantage/" data-preview-type="a booking or service platform" aria-label="Vantage visual preview">
+            <div class="plate p-vantage tilt-plate has-phone" role="button" tabindex="0" data-preview-title="Vantage" data-preview-url="https://loganxaaryan-a11y.github.io/vantage/" data-preview-type="a booking or service platform" aria-label="Vantage visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>vantage · vancouver · whistler</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Private Chauffeur Service</div>
@@ -1629,7 +1593,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel"><div><div class="body">
-            <div class="plate p-pool tilt-plate" role="button" tabindex="0" data-preview-title="A.S. Pool &amp; Snooker Club" data-preview-url="https://loganxaaryan-a11y.github.io/a-s-pool-snooker-creative-v4/" data-preview-type="a booking or service platform" aria-label="A.S. Pool and Snooker Club visual preview">
+            <div class="plate p-pool tilt-plate has-phone" role="button" tabindex="0" data-preview-title="A.S. Pool &amp; Snooker Club" data-preview-url="https://loganxaaryan-a11y.github.io/a-s-pool-snooker-creative-v4/" data-preview-type="a booking or service platform" aria-label="A.S. Pool and Snooker Club visual preview">
               <div class="plate-bar"><span class="plate-dots"><span></span><span></span><span></span></span><span>a-s-pool-snooker-creative-v4</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">Creative V4 · Multi-Branch Venue Hub</div>
@@ -1667,7 +1631,7 @@ footer {
             <span class="chev" aria-hidden="true">+</span>
           </button>
           <div class="panel" id="salon-panel"><div><div class="body">
-            <div class="plate p-salon tilt-plate" role="button" tabindex="0" data-preview-title="The Salon" data-preview-url="https://loganxaaryan-a11y.github.io/laymon-hair-salon/" data-preview-type="a booking or service platform" aria-label="Preview The Salon">
+            <div class="plate p-salon tilt-plate has-phone" role="button" tabindex="0" data-preview-title="The Salon" data-preview-url="https://loganxaaryan-a11y.github.io/laymon-hair-salon/" data-preview-type="a booking or service platform" aria-label="Preview The Salon">
               <div class="plate-bar"><span class="plate-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>Toronto · Hair studio</span></div>
               <div class="plate-main">
                 <div class="plate-eyebrow">By appointment</div>
@@ -1675,12 +1639,19 @@ footer {
                 <div class="plate-chips"><span class="plate-chip">Cuts</span><span class="plate-chip">Colour</span><span class="plate-chip">Texture</span></div>
               </div>
               <div class="plate-foot"><span>Service menu</span><span>Appointment enquiry &#8599;</span></div>
+              <div class="plate-phone" aria-hidden="true"><div class="plate-phone-notch"></div><div class="plate-phone-k">Studio</div><div class="plate-phone-v">Colour &amp; Cut</div><span class="plate-phone-cta">Enquire ↗</span></div>
             </div>
             <div class="txt">
-              <p>A Toronto hair studio concept. Browse cuts, balayage and braids, then enquire about an appointment.</p>
+              <p>A consultation-led Toronto hair studio concept organized around what a guest wants to change—from colour and dimension to texture or length.</p>
+              <ul>
+                <li>Explore balayage, highlights and colour alongside texture services</li>
+                <li>Clear consultation guides for extensions and braid appointments</li>
+                <li>Direct appointment enquiry or tap-to-call from any service</li>
+              </ul>
               <div class="visit-row">
                 <button type="button" class="preview-btn" data-preview-title="The Salon" data-preview-url="https://loganxaaryan-a11y.github.io/laymon-hair-salon/" data-preview-type="a booking or service platform"><span class="plate-live-dot" aria-hidden="true"></span> Interactive preview</button>
                 <a class="visit" href="https://loganxaaryan-a11y.github.io/laymon-hair-salon/" target="_blank" rel="noopener noreferrer">Visit The Salon &#8599;</a>
+                <span class="meta-badge">Concept · Toronto Salon</span>
               </div>
             </div>
           </div></div></div>
@@ -1713,7 +1684,7 @@ footer {
           <div class="app-meta">Discover · Save · Rate</div>
         </a>
 
-        <a class="app-card featured spotlight-card" href="https://binge-hazel.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <a class="app-card featured spotlight-card" href="https://binge-logan-d475.vercel.app/" target="_blank" rel="noopener noreferrer">
           <div>
             <div class="app-top">
               <span class="app-tag">Media Discovery</span>
@@ -1816,20 +1787,20 @@ footer {
       <div class="builder" aria-label="Quick project message builder">
         <span class="builder-label">1. What are we building?</span>
         <div class="chip-row" id="type-chips">
-          <button type="button" class="choice-chip active" data-val="a business website">Business Website</button>
-          <button type="button" class="choice-chip" data-val="a custom web app">Custom Web App</button>
-          <button type="button" class="choice-chip" data-val="a storefront or product catalogue">Storefront / Catalogue</button>
-          <button type="button" class="choice-chip" data-val="a booking or service platform">Booking / Service</button>
-          <button type="button" class="choice-chip" data-val="a website redesign">Redesign</button>
-          <button type="button" class="choice-chip" data-val="a custom digital product">Something Custom</button>
+          <button type="button" class="choice-chip active" data-val="a business website" aria-pressed="true">Business Website</button>
+          <button type="button" class="choice-chip" data-val="a custom web app" aria-pressed="false">Custom Web App</button>
+          <button type="button" class="choice-chip" data-val="a storefront or product catalogue" aria-pressed="false">Storefront / Catalogue</button>
+          <button type="button" class="choice-chip" data-val="a booking or service platform" aria-pressed="false">Booking / Service</button>
+          <button type="button" class="choice-chip" data-val="a website redesign" aria-pressed="false">Redesign</button>
+          <button type="button" class="choice-chip" data-val="a custom digital product" aria-pressed="false">Something Custom</button>
         </div>
 
         <span class="builder-label">2. Primary focus</span>
         <div class="chip-row" id="goal-chips">
-          <button type="button" class="choice-chip active" data-val="more leads, orders, or bookings">Leads &amp; conversions</button>
-          <button type="button" class="choice-chip" data-val="custom software features and interactivity">Interactive / Full-stack</button>
-          <button type="button" class="choice-chip" data-val="a faster, sharper mobile experience">Sharper mobile UX</button>
-          <button type="button" class="choice-chip" data-val="launching from scratch on a custom domain">Launch from scratch</button>
+          <button type="button" class="choice-chip active" data-val="more leads, orders, or bookings" aria-pressed="true">Leads &amp; conversions</button>
+          <button type="button" class="choice-chip" data-val="custom software features and interactivity" aria-pressed="false">Interactive / Full-stack</button>
+          <button type="button" class="choice-chip" data-val="a faster, sharper mobile experience" aria-pressed="false">Sharper mobile UX</button>
+          <button type="button" class="choice-chip" data-val="launching from scratch on a custom domain" aria-pressed="false">Launch from scratch</button>
         </div>
 
         <label class="builder-label" for="biz-name">3. Project or business name (optional)</label>
@@ -1860,13 +1831,17 @@ footer {
   <div class="modal-shell">
     <div class="modal-top">
       <div class="modal-title-group">
+        <div class="modal-nav-group" role="group" aria-label="Switch previewed site">
+          <button type="button" class="modal-nav-btn" id="modal-prev" aria-label="Previous site">&larr;</button>
+          <button type="button" class="modal-nav-btn" id="modal-next" aria-label="Next site">&rarr;</button>
+        </div>
         <h3 class="modal-title" id="modal-title">Live Preview</h3>
         <span class="modal-url" id="modal-url"></span>
       </div>
       <div class="modal-controls">
         <div class="vp-switch" role="group" aria-label="Viewport size">
-          <button type="button" class="vp-btn active" id="vp-desktop">Desktop</button>
-          <button type="button" class="vp-btn" id="vp-mobile">Mobile (390px)</button>
+          <button type="button" class="vp-btn active" id="vp-desktop" aria-pressed="true">Desktop</button>
+          <button type="button" class="vp-btn" id="vp-mobile" aria-pressed="false">Mobile (390px)</button>
         </div>
         <button type="button" class="preview-btn" id="modal-build-similar">Build something like this &rarr;</button>
         <a class="preview-btn" id="modal-ext" href="#" target="_blank" rel="noopener noreferrer">Open tab &#8599;</a>
@@ -1875,7 +1850,10 @@ footer {
     </div>
     <div class="modal-stage">
       <div class="modal-frame-wrap" id="modal-frame-wrap">
-        <div class="modal-loading" id="modal-loading">Loading live site&hellip;</div>
+        <div class="modal-loading" id="modal-loading">
+          <span>Loading live site&hellip;</span>
+          <a class="modal-fallback" id="modal-fallback" href="#" target="_blank" rel="noopener noreferrer">Taking a moment? Open in a new tab &#8599;</a>
+        </div>
         <iframe class="modal-iframe" id="modal-iframe" title="Live website preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </div>
     </div>
@@ -1898,7 +1876,7 @@ footer {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Scroll-triggered blur-to-sharp reveals
+  // Scroll-triggered reveals (eager threshold + instant reveal on anchor jump)
   var reveals = [].slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window) {
     var revObs = new IntersectionObserver(function (entries) {
@@ -1908,11 +1886,17 @@ footer {
           revObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
     reveals.forEach(function (el) { revObs.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in-view'); });
   }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var target = document.getElementById(link.getAttribute('href').slice(1));
+    if (target && target.classList.contains('reveal')) target.classList.add('in-view');
+  });
 
   // Live Toronto clock
   var timeEl = document.getElementById('toronto-time');
@@ -1932,19 +1916,22 @@ footer {
   updateClock();
   setInterval(updateClock, 30000);
 
-  // Theme toggle (dark obsidian default, switches to warm gallery alabaster)
+  // Theme toggle (dark obsidian default, synced with portfolio)
   var themeBtn = document.getElementById('theme-toggle');
   var themeLabel = document.getElementById('theme-label');
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem('logan-theme-v2'); } catch (e) {}
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
-  }
+  var themeIcon = document.getElementById('theme-icon');
+  var sunMarkup = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  var moonMarkup = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
   function currentTheme() {
     return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
   function syncThemeLabel() {
-    themeLabel.textContent = currentTheme() === 'dark' ? 'Light' : 'Dark';
+    var isLight = currentTheme() === 'light';
+    themeLabel.textContent = isLight ? 'Dark' : 'Light';
+    themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    themeBtn.setAttribute('aria-pressed', String(isLight));
+    if (themeIcon) themeIcon.innerHTML = isLight ? moonMarkup : sunMarkup;
   }
   syncThemeLabel();
 
@@ -2156,7 +2143,10 @@ footer {
   themeBtn.addEventListener('click', function () {
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('logan-theme-v2', next); } catch (e) {}
+    try {
+      localStorage.setItem('logan-theme-v2', next);
+      localStorage.setItem('theme', next);
+    } catch (e) {}
     syncThemeLabel();
     if (motionPaused) renderFrame(true);
   });
@@ -2248,7 +2238,11 @@ footer {
   filterButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var filter = btn.getAttribute('data-filter');
-      filterButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      filterButtons.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       var firstVisible = null;
       rows.forEach(function (r) {
         var match = filter === 'all' || r.getAttribute('data-cat') === filter;
@@ -2288,7 +2282,9 @@ footer {
     if (!b) return;
     selectedType = b.getAttribute('data-val');
     [].slice.call(this.querySelectorAll('.choice-chip')).forEach(function (cBtn) {
-      cBtn.classList.toggle('active', cBtn === b);
+      var active = cBtn === b;
+      cBtn.classList.toggle('active', active);
+      cBtn.setAttribute('aria-pressed', String(active));
     });
     renderDraft();
   });
@@ -2298,7 +2294,9 @@ footer {
     if (!b) return;
     selectedGoal = b.getAttribute('data-val');
     [].slice.call(this.querySelectorAll('.choice-chip')).forEach(function (cBtn) {
-      cBtn.classList.toggle('active', cBtn === b);
+      var active = cBtn === b;
+      cBtn.classList.toggle('active', active);
+      cBtn.setAttribute('aria-pressed', String(active));
     });
     renderDraft();
   });
@@ -2321,53 +2319,98 @@ footer {
     }
   });
 
-  // Live Studio Preview Modal (Desktop / Mobile 390px switcher + Build Similar pre-fill)
+  // Live Studio Preview Modal (Desktop / Mobile 390px + Prev/Next + Build Similar pre-fill)
   var modal = document.getElementById('preview-modal');
   var modalTitle = document.getElementById('modal-title');
   var modalUrl = document.getElementById('modal-url');
   var modalExt = document.getElementById('modal-ext');
+  var modalFallback = document.getElementById('modal-fallback');
   var modalIframe = document.getElementById('modal-iframe');
   var modalWrap = document.getElementById('modal-frame-wrap');
   var modalLoading = document.getElementById('modal-loading');
   var vpDesktop = document.getElementById('vp-desktop');
   var vpMobile = document.getElementById('vp-mobile');
+  var modalPrevBtn = document.getElementById('modal-prev');
+  var modalNextBtn = document.getElementById('modal-next');
   var modalBuildBtn = document.getElementById('modal-build-similar');
   var modalCloseBtn = document.getElementById('modal-close');
+
+  var previewSites = rows.map(function (row) {
+    var plate = row.querySelector('[data-preview-url]');
+    return plate ? {
+      title: plate.getAttribute('data-preview-title'),
+      url: plate.getAttribute('data-preview-url'),
+      type: plate.getAttribute('data-preview-type') || 'a business website'
+    } : null;
+  }).filter(Boolean);
+
+  var activePreviewIndex = 0;
+  var activePreviewTitle = '';
   var activePreviewType = 'a storefront or product catalogue';
+  var lastModalTrigger = null;
+  var slowTimer = null;
 
   function setViewport(mode) {
     var isMob = mode === 'mobile';
     modalWrap.classList.toggle('mobile', isMob);
     vpDesktop.classList.toggle('active', !isMob);
     vpMobile.classList.toggle('active', isMob);
+    vpDesktop.setAttribute('aria-pressed', String(!isMob));
+    vpMobile.setAttribute('aria-pressed', String(isMob));
   }
   vpDesktop.addEventListener('click', function () { setViewport('desktop'); });
   vpMobile.addEventListener('click', function () { setViewport('mobile'); });
 
   modalIframe.addEventListener('load', function () {
+    if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+    modalLoading.classList.remove('slow');
     modalLoading.classList.add('hidden');
   });
 
-  function openPreview(title, url, pType) {
+  function openPreview(title, url, pType, triggerEl) {
+    if (triggerEl) lastModalTrigger = triggerEl;
+    var foundIdx = previewSites.findIndex(function (s) { return s.url === url; });
+    if (foundIdx !== -1) activePreviewIndex = foundIdx;
+    activePreviewTitle = title;
     activePreviewType = pType || 'a business website';
     modalTitle.textContent = title;
     modalUrl.textContent = url.replace(/^https?:\/\//, '');
     modalExt.setAttribute('href', url);
-    modalLoading.classList.remove('hidden');
+    if (modalFallback) modalFallback.setAttribute('href', url);
+    modalLoading.classList.remove('hidden', 'slow');
+    if (slowTimer) clearTimeout(slowTimer);
+    slowTimer = setTimeout(function () {
+      if (!modalLoading.classList.contains('hidden')) modalLoading.classList.add('slow');
+    }, 3000);
     setViewport('desktop');
     modalIframe.setAttribute('src', url);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    modalCloseBtn.focus();
   }
 
+  function stepPreview(delta) {
+    if (!previewSites.length) return;
+    activePreviewIndex = (activePreviewIndex + delta + previewSites.length) % previewSites.length;
+    var s = previewSites[activePreviewIndex];
+    openPreview(s.title, s.url, s.type);
+  }
+  modalPrevBtn.addEventListener('click', function () { stepPreview(-1); });
+  modalNextBtn.addEventListener('click', function () { stepPreview(1); });
+
   function closePreview() {
+    if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     setTimeout(function () {
       if (!modal.classList.contains('open')) modalIframe.setAttribute('src', 'about:blank');
     }, 320);
+    if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+      lastModalTrigger.focus();
+      lastModalTrigger = null;
+    }
   }
 
   modalCloseBtn.addEventListener('click', closePreview);
@@ -2375,15 +2418,25 @@ footer {
     if (e.target === modal) closePreview();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closePreview();
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closePreview();
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPreview(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepPreview(1); }
   });
 
   modalBuildBtn.addEventListener('click', function () {
     closePreview();
     var targetChip = document.querySelector('#type-chips .choice-chip[data-val="' + activePreviewType + '"]');
     if (targetChip) targetChip.click();
+    if (noteInput && activePreviewTitle && !noteInput.value.trim()) {
+      noteInput.value = 'Something inspired by ' + activePreviewTitle;
+      renderDraft();
+    }
     var contactEl = document.getElementById('contact');
-    if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+    if (contactEl) {
+      contactEl.classList.add('in-view');
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
   });
 
   [].slice.call(document.querySelectorAll('[data-preview-url]')).forEach(function (el) {
@@ -2391,7 +2444,8 @@ footer {
       openPreview(
         el.getAttribute('data-preview-title'),
         el.getAttribute('data-preview-url'),
-        el.getAttribute('data-preview-type')
+        el.getAttribute('data-preview-type'),
+        el
       );
     });
     if (el.getAttribute('role') === 'button') {
@@ -2401,7 +2455,8 @@ footer {
           openPreview(
             el.getAttribute('data-preview-title'),
             el.getAttribute('data-preview-url'),
-            el.getAttribute('data-preview-type')
+            el.getAttribute('data-preview-type'),
+            el
           );
         }
       });
